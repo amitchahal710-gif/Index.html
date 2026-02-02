@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentine 💘</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #ff4e8c, #ff85b3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+      overflow: hidden;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.15);
+      padding: 30px;
+      border-radius: 30px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+      max-width: 90%;
+    }
+
+    video {
+      width: 260px;
+      border-radius: 20px;
+      margin-bottom: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .question {
+      font-size: 1.8rem;
+      margin: 15px 0;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .button-container {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      min-height: 100px;
+    }
+
+    .btn {
+      padding: 12px 32px;
+      font-size: 1.2rem;
+      border-radius: 30px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease-in-out;
+      font-weight: 600;
+    }
+
+    .yes-btn {
+      background: #ff2d75;
+      color: white;
+      box-shadow: 0 4px 15px rgba(255, 45, 117, 0.4);
+    }
+
+    .no-btn {
+      background: white;
+      color: #ff2d75;
+      z-index: 999;
+    }
+
+    .result-container {
+      display: none;
+    }
+
+    /* Floating Hearts Animation */
+    .heart-bg {
+      position: absolute;
+      top: -10%;
+      font-size: 1.5rem;
+      color: rgba(255, 255, 255, 0.6);
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+      }
+    }
+
+    @keyframes float-up {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<audio id="bg-music" src="romantic-music.mp3" loop></audio>
+
+<div class="question-container container">
+  <video class="local-gif" src="Reply me love.mp4" autoplay loop muted playsinline></video>
+  <h2 class="question">Tanjot, will you be my Valentine? 💖🌹</h2>
+  <div class="button-container">
+    <button class="yes-btn btn js-yes-btn">Yes 😍</button>
+    <button class="no-btn btn js-no-btn">No 🙄</button>
+  </div>
+</div>
+
+<div class="result-container container">
+  <video class="gif-result" src="Love me.mp4" autoplay loop muted playsinline></video>
+  <h2>I knew it! 💖🥰</h2>
+  <p>You just made my heart the happiest 💕</p>
+</div>
+
+<div class="no-fun-container"></div>
+
+<script>
+  const yesBtn = document.querySelector('.js-yes-btn');
+  const noBtn = document.querySelector('.js-no-btn');
+  const questionContainer = document.querySelector('.question-container');
+  const resultContainer = document.querySelector('.result-container');
+  const music = document.getElementById('bg-music');
+
+  let yesSize = 1.2; 
+
+  // Background hearts generator
+  function createFallingHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart-bg');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+  setInterval(createFallingHeart, 300);
+
+  // YES CLICK ACTION
+  yesBtn.addEventListener('click', () => {
+    questionContainer.style.display = 'none';
+    resultContainer.style.display = 'block';
+    music.play().catch(e => console.log("Music play blocked until user interaction"));
+  });
+
+  // NO BUTTON EVASION
+  function moveButton() {
+    // Keeps button within screen bounds
+    const padding = 100;
+    const x = Math.random() * (window.innerWidth - padding * 2) + padding;
+    const y = Math.random() * (window.innerHeight - padding * 2) + padding;
+    
+    noBtn.style.position = 'fixed';
+    noBtn.style.left = `${x}px`;
+    noBtn.style.top = `${y}px`;
+
+    // Make YES button grow bigger
+    yesSize += 0.15;
+    yesBtn.style.fontSize = `${yesSize}rem`;
+    yesBtn.style.padding = `${12 + (yesSize * 3)}px ${32 + (yesSize * 6)}px`;
+  }
+
+  noBtn.addEventListener('mouseover', moveButton);
+  noBtn.addEventListener('touchstart', (e) => {
+    e.preventDefault(); // Prevents clicking on mobile
+    moveButton();
+  });
+
+  noBtn.addEventListener('click', () => {
+    alert("Nice try, but 'No' is currently out of service! 😘");
+  });
+</script>
+
+</body>
+</html>
